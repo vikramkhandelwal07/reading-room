@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-time="night">
+<head>
+  <meta charset="utf-8">
+  <title>My reading room</title>
+  <meta name="claude:search" content="A personal digital library set in a cozy illustrated room with five wooden bookshelves and a window that shifts between sunlight and moonlight. You add books as 3D spines, write linked notes like in Obsidian, explore them in a knowledge graph, and follow your reading year. Also: book tracker, reading journal, second brain.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="library">
+<div id="app">
+  <header class="top">
+    <nav aria-label="Views">
+      <a href="#library">Library</a>
+      <a href="#journal">Journal</a>
+      <a href="#brain">Brain</a>
+    </nav>
+    <div class="tools">
+      <button class="ib" id="bFind" aria-label="Search books and notes" title="Search  /"></button>
+      <button class="ib" id="bTime"></button>
+      <button class="ib" id="bSet" aria-label="Settings and backup" title="Settings and backup"></button>
+    </div>
+  </header>
+  <main>
+    <section id="library" class="view" aria-label="Library">
+      <div class="sun" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b>
+        <svg viewBox="0 0 200 260"><path d="M60 260C62 190 70 130 110 60C112 120 100 190 66 260Z"/><path d="M58 260C50 200 30 150 0 120C40 135 62 190 64 260Z"/><path d="M62 260C80 200 130 160 190 150C150 180 100 200 66 262Z"/></svg>
+      </div>
+      <div class="glow night" aria-hidden="true"></div>
+      <div class="dust day" aria-hidden="true"></div>
+      <div class="win" aria-hidden="true"></div>
+      <div class="sill" aria-hidden="true"></div>
+      <div class="rod" aria-hidden="true"></div>
+      <div class="curtain" aria-hidden="true">
+        <svg viewBox="0 0 100 600" preserveAspectRatio="none"><path d="M0 0H100C92 160 74 330 60 600H0Z" fill="#d9c0a6" opacity=".72"/><path d="M22 0C24 220 16 420 14 600M48 0C50 220 36 420 32 600M76 0C74 200 56 420 48 600" stroke="#8a6a5a" stroke-width="3" opacity=".45" fill="none"/></svg>
+      </div>
+      <div class="floor" aria-hidden="true"><i></i></div>
+      <div class="fg" aria-hidden="true"></div>
+      <div class="wallhead"></div>
+      <div class="shelves"></div>
+      <div class="sun over" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    </section>
+    <section id="journal" class="view" hidden aria-label="Journal"></section>
+    <section id="bookv" hidden aria-label="Book"></section>
+    <section id="brain" class="view" hidden aria-label="Brain">
+      <canvas aria-label="Map of your books, notes and topics. Everything in it can also be opened from the Journal."></canvas>
+      <select class="scope" aria-label="Which years to show"></select>
+      <div class="leg"></div>
+      <div class="zoom"></div>
+      <div class="bempty"></div>
+    </section>
+  </main>
+</div>
+<dialog id="dBook" aria-labelledby="dbT"></dialog>
+<dialog id="find" aria-label="Search"></dialog>
+<dialog id="dSet" aria-labelledby="dsT"></dialog>
+<div id="pop" class="pop" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
