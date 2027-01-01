@@ -59,7 +59,7 @@ const textOn = c => {
     const v = (n >> s & 255) / 255;
     return v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
   });
-  return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2] > .3 ? '#2a1b15' : '#f7ead6';
+  return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2] > .2 ? '#2a1b15' : '#f7ead6';
 };
 
 const docs = new Map();
@@ -159,33 +159,146 @@ function scene() {
     <path d="M0 440C60 405 120 425 180 410S300 385 400 420V600H0Z" fill="var(--hill)" opacity=".75"/>
     ${city}<g class="night">${lights}</g>
   </svg>`;
+  let pleats = '';
+  for (let i = -5; i <= 5; i++) pleats += `<path d="M${i*4.6} -116L${i*9.2} -58"/>`;
   $('.fg').innerHTML = `<svg viewBox="0 0 640 350">
+    <defs>
+      <linearGradient id="bag" x1=".2" x2=".75" y2="1"><stop stop-color="#3b3f5c"/><stop offset=".5" stop-color="#292c42"/><stop offset="1" stop-color="#1d1f30"/></linearGradient>
+      <linearGradient id="fur" x2=".25" y2="1"><stop stop-color="#eaa970"/><stop offset=".6" stop-color="#d98e52"/><stop offset="1" stop-color="#bd7240"/></linearGradient>
+      <linearGradient id="shade" x2="1"><stop stop-color="#b9977a"/><stop offset=".4" stop-color="#ecd6b8"/><stop offset="1" stop-color="#a98568"/></linearGradient>
+      <radialGradient id="lit" cx=".5" cy=".72" r=".75"><stop stop-color="#fff6d6"/><stop offset=".42" stop-color="#ffd993"/><stop offset="1" stop-color="#e99a4c"/></radialGradient>
+      <radialGradient id="halo"><stop stop-color="#ffd48a" stop-opacity=".6"/><stop offset=".4" stop-color="#ffb35c" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a45" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pot" x2="1"><stop stop-color="#31555a"/><stop offset=".35" stop-color="#6d9a98"/><stop offset=".6" stop-color="#44706f"/><stop offset="1" stop-color="#213d43"/></linearGradient>
+      <linearGradient id="brass" x2="1"><stop stop-color="#8c6330"/><stop offset=".4" stop-color="#f0cf8c"/><stop offset="1" stop-color="#7c5527"/></linearGradient>
+    </defs>
     <ellipse cx="330" cy="322" rx="275" ry="25" fill="#c9a88c" opacity=".26"/>
-    <path d="M158 290C140 235 178 165 232 142C268 127 300 140 322 168C352 204 425 212 444 262C453 292 440 318 410 320H198C172 320 163 309 158 290Z" fill="#252739"/>
-    <g transform="translate(330 226)">
-      <path d="M-58 28C-64 2 -34 -18 4 -17C44 -16 72 4 68 28C66 37 -54 38 -58 28Z" fill="#d8935a"/>
-      <ellipse cx="-22" cy="33" rx="17" ry="6" fill="#f4dfc2"/>
-      <g transform="translate(-50 12)">
-        <ellipse cx="-2" cy="5" rx="26" ry="20" fill="#dc9a61"/>
-        <ellipse cx="-3" cy="13" rx="14" ry="10" fill="#f4dfc2"/>
+    <ellipse cx="330" cy="322" rx="258" ry="20" fill="none" stroke="#f0d9c4" stroke-width="1.5" stroke-dasharray="7 5" opacity=".3"/>
+
+    <path d="M158 290C140 235 178 165 232 142C268 127 300 140 322 168C352 204 425 212 444 262C453 292 440 318 410 320H198C172 320 163 309 158 290Z" fill="url(#bag)"/>
+    <g fill="none" stroke="#151726" stroke-width="1.6" opacity=".65"><path d="M246 139C206 176 184 250 200 319"/><path d="M262 136C290 160 318 176 352 196"/></g>
+    <g fill="none" stroke="#7d83a8" stroke-width="1.2" stroke-dasharray="4 4" opacity=".45"><path d="M242 141C201 178 179 250 195 318"/><path d="M175 226C183 190 205 163 233 149"/></g>
+    <path d="M238 141C240 130 262 127 268 137C260 143 247 145 238 141Z" fill="#454a6b"/>
+    <ellipse cx="312" cy="284" rx="106" ry="13" fill="#10121f" opacity=".5"/>
+
+    <g transform="translate(308 232) scale(1.14)">
+      <g class="cat-b">
+        <path d="M-58 34C-68 -2 -30 -33 14 -31C58 -29 86 0 82 26C80 41 62 44 40 44H-38C-52 44 -56 42 -58 34Z" fill="url(#fur)"/>
+        <g fill="none" stroke="#a85f31" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M10 -28C14 -20 14 -13 11 -6"/><path d="M29 -27C35 -18 36 -9 33 0"/><path d="M47 -21C54 -12 56 -3 53 6"/><path d="M63 -10C69 -3 70 5 68 12"/></g>
+        <path d="M34 40C26 22 38 7 56 9" fill="none" stroke="#a5602f" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+      </g>
+      <g class="tail">
+        <path d="M76 26C84 47 44 48 6 44" fill="none" stroke="#a9622f" stroke-width="15" stroke-linecap="round"/>
+        <path d="M76 26C84 47 44 48 6 44" fill="none" stroke="#e09a5e" stroke-width="12.500" stroke-linecap="round"/>
+        <path d="M16 44.800L6 44" stroke="#f8e8cf" stroke-width="12.500" stroke-linecap="round"/>
+        <path d="M33 40.500L31 51.500M48 40L48 51M62 37L66 47.500" stroke="#a85f31" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(-48 9) rotate(-5)">
+        <g fill="#f8e8cf" stroke="#c99a6c" stroke-width="1"><rect x="-24" y="23" width="24" height="13" rx="6.500"/><rect x="2" y="23" width="24" height="13" rx="6.500"/></g>
+        <path d="M-16 29v6M-9 29v6M10 29v6M17 29v6" stroke="#c99a6c" stroke-width="1.200" stroke-linecap="round"/>
+        <g stroke-linejoin="round">
+          <path d="M-31 -6C-34 -20 -33 -33 -29 -35C-24 -36 -13 -27 -8 -21Z" fill="#d98e52"/>
+          <path d="M31 -6C34 -20 33 -33 29 -35C24 -36 13 -27 8 -21Z" fill="#cf8448"/>
+          <path d="M-27 -12C-29 -20 -29 -27 -27 -29C-24 -29 -18 -24 -14 -20Z" fill="#eeb0a0"/>
+          <path d="M27 -12C29 -20 29 -27 27 -29C24 -29 18 -24 14 -20Z" fill="#e3a090"/>
+        </g>
+        <path d="M0 -25C20 -25 35 -12 36 5C37 21 20 30 0 30S-37 21 -36 5C-35 -12 -20 -25 0 -25Z" fill="url(#fur)"/>
+        <path d="M0 -8C5 -1 8 3 15 8C26 15 17 29.500 0 29.500S-26 15 -15 8C-8 3 -5 -1 0 -8Z" fill="#fbeed9"/>
+        <g fill="none" stroke="#a85f31" stroke-width="3.400" stroke-linecap="round"><path d="M0 -22V-12M-9 -21L-7 -13M9 -21L7 -13M-34 3L-27 5M-33 11L-26 11M34 3L27 5M33 11L26 11"/></g>
+        <g fill="#ec9a86" opacity=".55"><ellipse cx="-21" cy="14" rx="5.500" ry="3.400"/><ellipse cx="21" cy="14" rx="5.500" ry="3.400"/></g>
+        <g class="night" fill="none" stroke="#40241a" stroke-width="2.500" stroke-linecap="round"><path d="M-22 3C-19 8 -12 8 -9 3M9 3C12 8 19 8 22 3M-22 3l-2.500 -1M22 3l2.500 -1"/></g>
+        <g class="day"><g class="blink">
+          <ellipse cx="-15" cy="3" rx="6.600" ry="7" fill="#40241a"/><ellipse cx="15" cy="3" rx="6.600" ry="7" fill="#40241a"/>
+          <ellipse cx="-15" cy="3.400" rx="5.200" ry="5.700" fill="#a9b25c"/><ellipse cx="15" cy="3.400" rx="5.200" ry="5.700" fill="#a9b25c"/>
+          <ellipse cx="-15" cy="3.400" rx="2.900" ry="4.900" fill="#25150f"/><ellipse cx="15" cy="3.400" rx="2.900" ry="4.900" fill="#25150f"/>
+          <circle cx="-13.500" cy="1" r="1.500" fill="#fff8ea"/><circle cx="16.500" cy="1" r="1.500" fill="#fff8ea"/>
+        </g></g>
+        <path d="M-4 11.500C-2 10.300 2 10.300 4 11.500C3.600 14 1.500 15.600 0 16C-1.500 15.600 -3.600 14 -4 11.500Z" fill="#cf6f66"/>
+        <path d="M0 16V19M-7.500 19C-6 23 -1 23 0 19C1 23 6 23 7.500 19" fill="none" stroke="#6b3a28" stroke-width="1.700" stroke-linecap="round"/>
+        <g fill="#c99a6c"><circle cx="-9" cy="16.500" r=".8"/><circle cx="-12" cy="19" r=".8"/><circle cx="9" cy="16.500" r=".8"/><circle cx="12" cy="19" r=".8"/></g>
+        <path d="M-15 17C-26 15 -35 15 -44 12M-15 20C-26 21 -35 23 -42 26M15 17C26 15 35 15 44 12M15 20C26 21 35 23 42 26" fill="none" stroke="#fff4e0" stroke-width="1.100" stroke-linecap="round" opacity=".85"/>
       </g>
     </g>
-    <path d="M462 268H612V279H462Z" fill="#7d5238"/><path d="M474 279h9v42h-9zM591 279h9v42h-9z" fill="#4f3224"/>
-    <circle cx="520" cy="228" r="37" fill="#cfae8d"/>
+
+    <circle class="night" cx="530" cy="180" r="150" fill="url(#halo)"/>
+    <g fill="#4f3224"><path d="M474 279h10l-3 43h-7zM590 279h10v43h-7z"/><path d="M480 300h114v5H480z"/></g>
+    <rect x="460" y="267" width="154" height="13" rx="2.500" fill="#7d5238"/>
+    <path d="M462 268.500H612" stroke="#c08a5e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M478 274h46M540 275.500h58" stroke="#5c3926" stroke-width="1" opacity=".7"/>
+    <ellipse class="night" cx="530" cy="269" rx="62" ry="4.500" fill="#ffd48a" opacity=".55"/>
+
+    <g transform="translate(530 267)">
+      <rect x="-19" y="-5" width="38" height="5.500" rx="2" fill="url(#brass)"/>
+      <path d="M-13 -5C-27 -14 -27 -31 -9 -41L-6 -46H6L9 -41C27 -31 27 -14 13 -5Z" fill="url(#pot)"/>
+      <g fill="none" stroke="#d9e6d6" stroke-width="1.200" opacity=".6"><path d="M-22 -22C-8 -17 8 -17 22 -22M-21 -27C-8 -22 8 -22 21 -27"/></g>
+      <path d="M-14 -31C-17 -27 -18 -22 -17 -18" fill="none" stroke="#e8f4ec" stroke-width="2.400" stroke-linecap="round" opacity=".55"/>
+      <rect x="-7" y="-49" width="14" height="4.500" rx="1.500" fill="url(#brass)"/><rect x="-2.500" y="-62" width="5" height="14" fill="url(#brass)"/>
+      <path d="M-24 -116H24L48 -58C30 -53 -30 -53 -48 -58Z" fill="url(#shade)"/>
+      <path class="night" d="M-24 -116H24L48 -58C30 -53 -30 -53 -48 -58Z" fill="url(#lit)"/>
+      <g fill="none" stroke="#8f5526" stroke-width="1" opacity=".38">${pleats}</g>
+      <path d="M-24 -116H24" stroke="#a8743c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-48 -58C-30 -53 30 -53 48 -58" fill="none" stroke="#a8743c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 -118V-123" stroke="url(#brass)" stroke-width="3"/><circle cy="-125" r="3.600" fill="#dcb46c"/>
+      <path d="M26 -55V-34" stroke="#dcb46c" stroke-width="1.500" stroke-dasharray="1.500 1.700"/><path d="M26 -35l3 7h-6z" fill="#dcb46c"/>
+    </g>
+    <g transform="translate(584 267)">
+      <path d="M9 -14C18 -15 18 -4 8 -5" fill="none" stroke="#d9b9a0" stroke-width="3"/>
+      <path d="M-10 -18H10L8 -2C7 0 -7 0 -8 -2Z" fill="#ead2ba"/><path d="M-9.300 -12H9.300L8.900 -9H-8.900Z" fill="#b5573c"/>
+      <ellipse cy="-18" rx="10" ry="2.300" fill="#5a3324"/>
+      <path class="tw" d="M-3 -23C-7 -28 1 -31 -3 -37M4 -23C0 -28 8 -31 4 -36" fill="none" stroke="#fff3e2" stroke-width="1.500" stroke-linecap="round" opacity=".5"/>
+    </g>
   </svg>`;
 }
 
+// Small stamped emblems, picked from the title so a book always keeps the same one.
+const MOTIFS = [
+  '<path d="M13.500 2.500A8 8 0 1017.500 13 6.500 6.500 0 0113.500 2.500z"/>',
+  '<path d="M10 1l2.200 6.800L19 10l-6.800 2.200L10 19l-2.200-6.800L1 10l6.800-2.200z"/>',
+  '<path d="M10 1C16 6 16 12 10.700 15.500V19H9.300V15.500C4 12 4 6 10 1z"/>',
+  '<path d="M10 9C6 7 6 2 10 1c4 1 4 6 0 8zM11 10c2-4 7-4 8 0-1 4-6 4-8 0zM10 11c4 2 4 7 0 8-4-1-4-6 0-8zM9 10c-2 4-7 4-8 0 1-4 6-4 8 0z"/>',
+  '<path d="M10 1l6 9-6 9-6-9z"/>'
+];
+const SEAL = '<path fill-rule="evenodd" d="M10 1a9 9 0 110 18 9 9 0 010-18zM5 10.300l3.700 3.600L15.200 7l-1.500-1.400-5 5.400-2.200-2.200z"/>';
+function motif(book, seal) {
+  const svg = icon('');
+  svg.setAttribute('class', 'mt' + (seal ? ' seal' : ''));
+  svg.innerHTML = seal ? SEAL : MOTIFS[[...book.title].reduce((a, c) => (a * 31 + c.codePointAt(0)) % 9973, 7) % MOTIFS.length];
+  return svg;
+}
+const bookColors = book => {
+  const t = textOn(book.color);
+  const longest = Math.max(4, ...book.title.split(/\s+/).map(w => w.length)); // sizes cover titles so words never split
+  return { '--lw': longest, '--c': book.color, '--t': t, '--foil': t === '#2a1b15' ? '#4a2c1c' : '#ecc98a' };
+};
+
 function bookEl(book) {
-  const color = textOn(book.color);
-  return el('button.book.' + book.status, {
+  return el('button.book.' + book.status + '.s-' + book.style, {
     'data-id': book.id,
-    style: { '--w': book.w, '--h': book.h, '--c': book.color, '--t': color, '--fs': Math.max(10, Math.min(14, 15.5 - book.title.length * .16, book.w * .42)) },
-    'aria-label': book.title + (book.author ? ' by ' + book.author : '')
+    style: { '--w': book.w, '--h': book.h, ...bookColors(book) },
+    'aria-label': book.title + (book.author ? ' by ' + book.author : '') + ', ' + STATUS[book.status].toLowerCase()
   }, el('span.b3', {},
-    el('span.sp', {}, el('span.tt', {}, book.title), book.author ? el('span.au', {}, book.author) : ''),
-    el('span.cv', { 'aria-hidden': 'true' }, el('b', {}, book.title), el('i', {}, book.author))
+    el('span.sp', {}, el('span.tt', {}, book.title), book.author ? el('span.au', {}, book.author) : '', motif(book, book.status === 'completed')),
+    el('span.cv', { 'aria-hidden': 'true' }, el('b', {}, book.title), motif(book), el('i', {}, book.author))
   ));
 }
+
+// Shrink each spine title until it fits whole; only the very longest get shortened.
+function fitSpines(root) {
+  $$('.sp', root).forEach(sp => {
+    const tt = $('.tt', sp);
+    const full = $('.cv b', sp.parentNode).textContent;
+    const big = sp.closest('.prev') ? 20 : 14.5;
+    tt.textContent = full;
+    const fits = () => tt.scrollHeight <= tt.clientHeight + 1 && tt.scrollWidth <= tt.clientWidth + 1;
+    let size = big;
+    const set = () => tt.style.fontSize = size + 'px';
+    for (set(); size > 8.5 && !fits(); set()) size -= .5;
+    for (let n = full.length - 1; n > 3 && !fits(); n--) tt.textContent = full.slice(0, n).trimEnd() + '…';
+  });
+}
+let fitTimer;
+const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { fitSpines($('.shelves')); fitSpines($('#dBook')); }, 80); };
+window.addEventListener('resize', refit);
+document.fonts?.addEventListener('loadingdone', refit);
 
 function yearPick() {
   const change = n => () => { year += n; refresh(); };
@@ -214,6 +327,7 @@ function renderLibrary() {
       i === firstShelf() ? el('button.slot', { 'aria-label': 'Add a book', onclick: () => bookDialog(null, i) }, icon('plus')) : ''
     ))
   ));
+  fitSpines($('.shelves'));
 }
 
 function dlgHead(dialog, id, title) {
@@ -230,7 +344,13 @@ function bookDialog(existing, shelf) {
     started: year === THIS ? iso() : '', finished: '', pages: 0, page: 0, year, shelf: shelf ?? firstShelf(), pos: 0
   };
   const prev = el('.prev', { 'aria-hidden': 'true' });
-  const draw = () => prev.replaceChildren(bookEl({ ...v, title: v.title || 'Title' }));
+  const draw = () => {
+    const book = bookEl({ ...v, title: v.title || 'Title' });
+    book.classList.add('show');
+    book.tabIndex = -1;
+    prev.replaceChildren(book);
+    fitSpines(prev);
+  };
   const inp = (key, label, attrs = {}) => el('label.w', {}, label,
     el('input', { ...attrs, value: v[key] ?? '', oninput(e) { v[key] = attrs.type === 'number' ? +e.target.value : e.target.value; draw(); } })
   );
@@ -285,8 +405,8 @@ function bookDialog(existing, shelf) {
     )
   );
   dialog.replaceChildren(dlgHead(dialog, 'dbT', isNew ? 'Add a book' : 'Edit book'), form);
-  draw();
   dialog.showModal();
+  draw();
   $('input', form)?.focus();
 }
 
@@ -344,7 +464,7 @@ function renderSide() {
   const ns = notesOf(book.id);
   const side = el('.side', {},
     el('.bk', {},
-      el('.cover', { style: { '--c': book.color, '--t': textOn(book.color) } }, el('b', {}, book.title), el('span', {}, book.author)),
+      el('.cover', { style: bookColors(book) }, el('b', {}, book.title), motif(book), el('span', {}, book.author)),
       el('div', {}, el('h1', {}, book.title), el('p', {}, book.author))
     ),
     el('p.facts', {}, st(book)),
